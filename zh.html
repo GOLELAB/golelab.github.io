@@ -29,7 +29,7 @@
 .ages div{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;font:17px/1.35 Arial}
 .ages em{display:block;color:#a6d6d5;font:14px/1.7 Arial}
 .ages svg{width:clamp(48px,5vw,68px)}
-.plates,.awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:22px 0 42px}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:22px 0 42px}
 .plates figure{margin:0;min-width:0}
 .plates img{height:clamp(220px,25vw,345px);object-fit:contain;background:#f5f6f3}
 .plates a:hover img{opacity:.83}
@@ -38,14 +38,14 @@
 .plates figcaption a{text-decoration:underline}
 .topics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
 #research .topics h3{font-size:22px;margin-top:0}
-.awards{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-bottom:24px}
-.awards div{display:grid;grid-template-columns:52px 1fr;gap:13px;border-top:1px solid #ccdcd5;padding:20px 0;line-height:1.4}
-.awards svg{width:52px}
-.awards b,.awards span{display:block}
-.awards span{font-size:14px;color:#51655c;margin-top:6px}
-.awards time{color:#146751;font:bold 16px Georgia;display:block;margin-bottom:6px}
-@media(max-width:980px){.awards{grid-template-columns:1fr 1fr}.ages div{display:block}.ages svg{display:block;margin-bottom:10px}.topics{grid-template-columns:1fr}}
-@media(max-width:660px){.ages,.plates,.awards{grid-template-columns:1fr}.ages div{display:flex}.ages svg{margin:0}.plates img{height:auto;max-height:350px}.awards div{padding:16px 0}}
+
+
+
+
+
+
+@media(max-width:980px){.ages div{display:block}.ages svg{display:block;margin-bottom:10px}.topics{grid-template-columns:1fr}}
+@media(max-width:660px){.ages,.plates{grid-template-columns:1fr}.ages div{display:flex}.ages svg{margin:0}.plates img{height:auto;max-height:350px}}
 </style><header><a class="brand" href="#home"><img src="lab-mark.svg" alt="DOLE"><span>GOLE-LAB</span></a><button aria-label="导航菜单" aria-expanded="false">☰</button><nav><a href="#home" class="active">首页</a><a href="#research">研究方向</a><a href="#gallery">野外考察</a><a href="#students">学生</a><a href="#papers">学术成果</a><a href="#contact">联系我</a></nav><a class="lang" href="index.html">English</a></header>
 
 <main id="home"><div id="about"><figure><img class="portrait" src="portrait.jpg" alt="Luoyang Li"><figcaption>
@@ -71,11 +71,7 @@
 
 </div></div><details><summary>研究方法与仪器</summary>
 <p>我利用扫描电子显微镜与能谱分析（SEM-EDX）观察化石形貌和元素组成，用电子探针（EPMA）和共聚焦拉曼光谱分析矿物，并通过显微 CT（Micro-CT）重建内部结构，用激光扫描共聚焦显微镜（CLSM）观察荧光特征。</p></details>
-<h3>科研资助与人才项目</h3><p>6 项资助 · 累计超过 170 万元</p><div class="awards"><div><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#145484" opacity=".09"/><g transform="translate(2 2)" stroke="#145484" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M4 13L20 6 36 13 20 20Z M10 17V24Q20 31 30 24V17M35 14V25M6 32Q12 29 18 32T34 32"/></g></svg><aside><time>2021</time><b>中国海洋大学青年英才工程</b><span>OUC · 30 万元</span></aside></div><div><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#8e3342" opacity=".09"/><g transform="translate(2 2)" stroke="#8e3342" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M4 14L20 6 36 14 20 21Z M11 18V25Q20 31 29 25V18M20 22V35M14 29H26"/></g></svg><aside><time>2022</time><b>中国博士后科学基金第 71 批面上资助</b><span>CPSF · 8 万元</span></aside></div><div><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#193d87" opacity=".09"/><g transform="translate(2 2)" stroke="#193d87" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M4 30L15 14 22 24 27 16 36 30Z M12 30L25 8 30 8 M25 8V14"/></g></svg><aside><time>2022</time><b>国家自然科学基金青年科学基金项目（C 类）</b><span>NSFC · 30 万元</span></aside></div><div><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#a45021" opacity=".09"/><g transform="translate(2 2)" stroke="#a45021" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M5 10Q13 7 20 13Q27 7 35 10V29Q27 26 20 32Q13 26 5 29ZM20 13V32M10 15L15 16M25 16L30 15"/></g></svg><aside><time>2024</time><b>国家留学基金委访问学者项目</b><span>CSC</span></aside></div><div><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#147751" opacity=".09"/><g transform="translate(2 2)" stroke="#147751" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M20 5V35M5 20H35M20 5Q6 20 20 35Q34 20 20 5M7 13Q20 17 33 13M7 27Q20 23 33 27"/><circle cx="20" cy="20" r="15"/></g></svg><aside><time>2025</time><b>洪堡资深学者奖励项目</b><span>AvH</span></aside></div><div><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#193d87" opacity=".09"/><g transform="translate(2 2)" stroke="#193d87" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M4 30L15 14 22 24 27 16 36 30Z M12 30L25 8 30 8 M25 8V14"/></g></svg><aside><time>2026</time><b>国家自然科学基金面上项目</b><span>NSFC · 51 万元</span></aside></div></div><details><summary>国家自然科学基金项目</summary>
-<p>主持 · 青年基金 42202001<br>华北寒武纪软体动物贝壳化石超微结构及其早期演化研究</p>
-<p>参与 · 重点项目 41930319<br>寒武纪清江生物群研究</p>
-<p>参与 · 面上项目 41772011<br>华南寒武纪布尔吉斯页岩型生物群中节肢动物的形态分异，发育模式及谱系演化关系</p>
-<p>参与 · 重大项目 41890845<br>寒武纪大爆发时期动物门类多样性及其演化关系研究</p></details></article>
+</article>
 </section>
 
 <section id="gallery">
