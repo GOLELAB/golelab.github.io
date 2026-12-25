@@ -7,7 +7,7 @@ header,nav,.brand,.links{display:flex;align-items:center}
 header{justify-content:space-between;padding:0 7%;height:78px;background:#faf9f5;position:sticky;top:0;z-index:2}
 nav{gap:3vw;font-size:15px}
 nav a{border-bottom:2px solid transparent;padding:6px 0}
-nav a:hover,nav a.active,.links a,summary:hover{color:#146751;border-color:#146751}
+nav a:hover,nav a.active,.links a,summary:hover{color:#2c6655;border-color:#2c6655}
 .brand{gap:12px;font: bold 23px Georgia,serif;letter-spacing:1px}
 button{display:none}
 main{background:linear-gradient(90deg,#2015089c,transparent 80%),url(mountain.jpg) center 52%/cover;color:white;display:grid;align-content:center;height:clamp(390px,36vw,610px);padding:0 10%}
@@ -18,7 +18,7 @@ main div{letter-spacing:4px;font-size:18px}
 section,footer{width:min(80%,1120px);margin:auto;padding:74px 0;border-bottom:1px solid #dcd7ce}
 section:first-of-type,#research{display:grid;grid-template-columns:1.65fr 1fr;gap:9%;align-items:center}
 img{width:100%;display:block}
-small{display:block;color:#146751;font:bold 13px Georgia;letter-spacing:3px;margin-bottom:12px}
+small{display:block;color:#2c6655;font:bold 13px Georgia;letter-spacing:3px;margin-bottom:12px}
 h2{font-size:36px;margin-bottom:25px}
 p{color:#504e47;font-size:17px}
 .links{gap:28px;margin-top:26px}
@@ -45,7 +45,7 @@ footer a{float:none;display:block}
 h1{letter-spacing:0;font-size:clamp(44px,7vw,100px)}
 main div{letter-spacing:1px}
 summary{line-height:1.55}
-details a,footer a:last-child{color:#146751;float:none}
+details a,footer a:last-child{color:#2c6655;float:none}
 #research{display:block}
 #research article{max-width:820px}
 @media(max-width:1060px){.brand{font-size:19px}
@@ -53,7 +53,7 @@ i{font-size:24px}
 }
 
  nav{gap:1.8vw}
-.lang{margin-left:14px;color:#146751;white-space:nowrap}
+.lang{margin-left:14px;color:#2c6655;white-space:nowrap}
 header{padding:0 5%}
 header button{margin-left:auto}
 
@@ -62,7 +62,7 @@ header button{margin-left:auto}
  .grid button,dialog button{display:block;cursor:pointer;background:none;color:inherit;padding:0;border:0;text-align:left;font:inherit}
 
  .grid img{aspect-ratio:1.4;object-fit:cover;margin-bottom:8px;cursor:zoom-in}
-.grid button:hover{color:#146751}
+.grid button:hover{color:#2c6655}
 
  .credit{font-size:13px;color:#736459}
 .credit a{text-decoration:underline}
@@ -94,10 +94,10 @@ h2{font-size:clamp(32px,3.3vw,54px);color:#223932}
 h3{font-size:23px;margin-top:30px}
 #about img{box-shadow:12px 12px #ece4d6}
 #research{counter-reset:topic}
-#research h3:before{counter-increment:topic;content:'0' counter(topic) ' / ';color:#146751;font-size:17px}
+#research h3:before{counter-increment:topic;content:'0' counter(topic) ' / ';color:#2c6655;font-size:17px}
 .search{display:flex;align-items:center;gap:14px;margin:20px 0}
 input{width:min(80%,520px);border:1px solid #beb6aa;padding:14px;background:white;font-size:16px}
-output{color:#146751}
+output{color:#2c6655}
 #papers summary{font-family:Georgia,serif}
 #papers p{max-width:820px}
 @media(max-width:660px){main div{letter-spacing:0}section{padding:42px 0}#papers summary{font-size:17px}}
@@ -115,16 +115,43 @@ main{width:90%;max-width:1540px;height:auto;background:none;color:inherit;margin
 #about small{font:600 13px Arial;text-transform:uppercase;letter-spacing:3px;margin:0}
 #about h1{font-size:clamp(50px,5.2vw,84px);letter-spacing:-.045em;margin:10px 0 20px;line-height:1.1}
 #about p{font:clamp(18px,1.43vw,23px)/1.52 Georgia,serif;color:#262d29;margin:0 0 15px;letter-spacing:0}
-#about a,.credit a{color:#146751;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#about a,.credit a{color:#2c6655;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .email{font-size:16px;letter-spacing:0}
 .portfolio{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw;border-bottom:1px solid #ddd;padding-bottom:58px}
 .portfolio a{overflow:hidden;letter-spacing:0}
 .portfolio img{aspect-ratio:1.32;object-fit:cover;transition:opacity .25s}
 .portfolio span{display:flex;align-items:center;justify-content:space-between;font:clamp(21px,2vw,34px) Georgia,serif;padding:16px 0}
-.portfolio b{font:20px Arial;color:#146751}
+.portfolio b{font:20px Arial;color:#2c6655}
 .portfolio a:hover img{opacity:.78}
 #research{display:block}
 #research article{max-width:850px;margin:auto}
-footer a{color:#146751!important}
+footer a{color:#2c6655!important}
 @media(max-width:1060px){nav.open{top:100%;padding:12px 6%}#about{width:100%;gap:5%}.portfolio{grid-template-columns:1fr 1fr;gap:16px}}
 @media(max-width:760px){header{height:78px}.brand img{width:96px}.brand{font-size:16px;gap:7px}.lang{margin-left:8px;font-size:14px}#about{display:block;margin:20px 0 40px}#about img{aspect-ratio:1.35;object-position:50% 40%;margin-bottom:28px}.portfolio span{font-size:18px;padding:10px 0}.portfolio{padding-bottom:25px}main div{letter-spacing:0}#about h1{font-size:46px}}
+
+/* Quiet strata beneath the shared English and Chinese layout */
+body{background:#f7f8f8;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(mountain.jpg) center 70%/cover no-repeat;filter:grayscale(1);opacity:.038}
+header,nav.open{background:#f7f8f8}
+body,header,nav.open,p,body #about article p{color:#2b2b2b}
+.brand img{mix-blend-mode:multiply}
+nav a{padding:5px 0;border-bottom-width:1px;transition:color .18s,border-color .18s}
+@media(min-width:1061px){
+ header{height:110px}
+ html{scroll-padding-top:114px}
+ nav{gap:2.45vw}
+}
+body #about article strong,#research .plates b,#research a,#book .booklink{color:#2c6655}
+a:not(.brand):not(nav a):is(:hover,:focus-visible),.plates a:hover b{text-decoration:underline;text-underline-offset:4px}
+#about a:hover{text-decoration-thickness:2px}
+#about img.portrait{border-radius:10px;box-shadow:0 6px 21px rgba(24,50,42,.11)}
+#about article{min-width:0;letter-spacing:0}
+#about article small{font-weight:300;color:#707776}
+#about article h1{font-weight:600;letter-spacing:-.035em;color:#202b27}
+body #about article p,body #about article p:first-of-type{max-width:56ch;font-size:clamp(18px,1.48vw,21px);line-height:1.65}
+body #about article p:first-of-type{font-size:clamp(19px,1.58vw,23px)}
+@media(max-width:760px){
+ html{scroll-padding-top:82px}
+ #about{display:block}
+ #about article{overflow-wrap:anywhere}
+}
