@@ -16,6 +16,36 @@
 #about article strong{color:#10634e}
 #about h1{margin-bottom:25px}
 @media(max-width:760px){#about figure{margin-bottom:36px}#about article p{font-size:18px}#about .post{font-size:15px}}
+</style><style>
+#research{width:min(90%,1160px);border-top:1px solid #d5e0dc;padding-top:50px}
+#research article{max-width:none}
+#research h3:before{content:none}
+#research h3{font-size:clamp(23px,2.1vw,31px);margin:38px 0 12px}
+#research p{line-height:1.62}
+.epoch{background:#102e36;color:white;padding:clamp(22px,4vw,48px);margin:22px 0 42px}
+.epoch h3{margin:0!important;color:white}
+.epoch small{color:#91ded1;font:600 14px Arial;letter-spacing:1px}
+.ages{display:grid;grid-template-columns:repeat(3,1fr);margin:32px 0 0;gap:22px}
+.ages div{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;font:17px/1.35 Arial}
+.ages em{display:block;color:#a6d6d5;font:14px/1.7 Arial}
+.ages svg{width:clamp(48px,5vw,68px)}
+.plates,.awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:22px 0 42px}
+.plates figure{margin:0;min-width:0}
+.plates img{height:clamp(220px,25vw,345px);object-fit:contain;background:#f5f6f3}
+.plates a:hover img{opacity:.83}
+.plates b{display:block;font:normal 23px/1.3 Georgia,serif;color:#105e4e;margin-top:12px}
+.plates figcaption{font:14px/1.6 Arial;color:#52655e}
+.plates figcaption a{text-decoration:underline}
+.topics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+#research .topics h3{font-size:22px;margin-top:0}
+.awards{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-bottom:24px}
+.awards div{display:grid;grid-template-columns:52px 1fr;gap:13px;border-top:1px solid #ccdcd5;padding:20px 0;line-height:1.4}
+.awards svg{width:52px}
+.awards b,.awards span{display:block}
+.awards span{font-size:14px;color:#51655c;margin-top:6px}
+.awards time{color:#146751;font:bold 16px Georgia;display:block;margin-bottom:6px}
+@media(max-width:980px){.awards{grid-template-columns:1fr 1fr}.ages div{display:block}.ages svg{display:block;margin-bottom:10px}.topics{grid-template-columns:1fr}}
+@media(max-width:660px){.ages,.plates,.awards{grid-template-columns:1fr}.ages div{display:flex}.ages svg{margin:0}.plates img{height:auto;max-height:350px}.awards div{padding:16px 0}}
 </style><header><a class="brand" href="#home"><img src="lab-mark.svg" alt="DOLE"><span>GOLE-LAB</span></a><button aria-label="导航菜单" aria-expanded="false">☰</button><nav><a href="#home" class="active">首页</a><a href="#research">研究方向</a><a href="#gallery">野外考察</a><a href="#students">学生</a><a href="#papers">学术成果</a><a href="#contact">联系我</a></nav><a class="lang" href="index.html">English</a></header>
 
 <main id="home"><div id="about"><figure><img class="portrait" src="portrait.jpg" alt="Luoyang Li"><figcaption>
@@ -32,16 +62,16 @@
 <section id="research">
 <article><small>RESEARCH</small>
 <h2>研究方向</h2>
-<h3>环节动物的共同祖先长什么样？</h3>
+<div class="epoch"><small>地球生物学与地质学 · 6 亿至 5 亿年前</small><h3>深时海洋与生命演化</h3>从雪球地球到寒武纪大爆发<div class="ages"><div><svg aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#c2e6fa"/><path d="M12 17L22 7 31 14 42 8 51 20 41 28 31 22 20 32Z M13 39L25 38 32 48 46 41 43 54 25 58Z" fill="none" stroke="#103e4a" stroke-width="2.5" stroke-linejoin="round"/></svg><span><em>7.2 亿至 6.35 亿年前</em>雪球地球</span></div><div><svg aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#44acbb"/><path d="M11 22Q20 16 31 22T53 22M8 32Q20 26 31 32T56 32M13 42Q20 36 31 42T51 42" fill="none" stroke="#103e4a" stroke-width="2.5" stroke-linejoin="round"/></svg><span><em>6.35 亿至 5.39 亿年前</em>埃迪卡拉纪海洋</span></div><div><svg aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#4bc9ad"/><path d="M34 33C30 28 24 34 31 39C43 45 49 23 35 20C16 14 9 42 27 48C43 54 56 39 52 24M17 33L10 34M21 21L15 15M33 19L35 11M44 28L51 25" fill="none" stroke="#103e4a" stroke-width="2.5" stroke-linejoin="round"/></svg><span><em>5.39 亿至 5 亿年前</em>寒武纪大爆发</span></div></div></div><div class="plates"><figure><a href="https://doi.org/10.1016/j.isci.2024.109112" target="_blank" rel="noopener"><img loading="lazy" src="study10877964.jpg" alt=""><b>贝壳微管与微生物防御 ↗</b></a><figcaption>Li et al. · iScience (2024) · Fig. 5 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></figcaption></figure><figure><a href="https://doi.org/10.1098/rspb.2022.0804" target="_blank" rel="noopener"><img loading="lazy" src="study9198775.jpg" alt=""><b>清江生物群的海绵化石 ↗</b></a><figcaption>Yun et al. · Proc. R. Soc. B (2022) · Fig. 1 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure><figure><a href="https://doi.org/10.3390/biology12010113" target="_blank" rel="noopener"><img loading="lazy" src="study9855346.jpg" alt=""><b><em>Postacanthella</em> 的壳体复原 ↗</b></a><figcaption>Li et al. · Biology (2023) · Fig. 7 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure><figure><a href="https://doi.org/10.1038/s41598-017-02235-9" target="_blank" rel="noopener"><img loading="lazy" src="study5434049.jpg" alt=""><b><em>Pelagiella</em> 的壳体微结构 ↗</b></a><figcaption>Li et al. · Scientific Reports (2017) · Fig. 9 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure></div><div class="topics"><div><h3>环节动物的共同祖先长什么样？</h3>
 <p>在洪堡基金会的支持下，我研究中国清江生物群中保存精美的环节动物化石。通过比较这些化石与其他环节动物的形态特征，我尝试重建它们的演化关系，推断最近共同祖先的身体构造。</p>
-<h3>早期动物如何形成矿化外壳？</h3>
+</div><div><h3>早期动物如何形成矿化外壳？</h3>
 <p>我比较寒武纪化石与现生动物的壳体微结构，追溯交叉叠片结构的起源，并研究早期贝壳中的微管系统是否有助于抵御微生物侵蚀。</p>
-<h3>地球与生命的协同演化</h3>
+</div><div><h3>地球与生命的协同演化</h3>
 <p>我关注前寒武纪到寒武纪过渡期的生命演化，研究软体动物及疑难化石类群在冠轮动物演化树上的位置，也研究清江生物群的多样性与化石保存过程。</p>
 
-<details><summary>研究方法与仪器</summary>
+</div></div><details><summary>研究方法与仪器</summary>
 <p>我利用扫描电子显微镜与能谱分析（SEM-EDX）观察化石形貌和元素组成，用电子探针（EPMA）和共聚焦拉曼光谱分析矿物，并通过显微 CT（Micro-CT）重建内部结构，用激光扫描共聚焦显微镜（CLSM）观察荧光特征。</p></details>
-<details open><summary>国家自然科学基金项目</summary>
+<h3>科研资助与人才项目</h3><p>6 项资助 · 累计超过 170 万元</p><div class="awards"><div><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#145484" opacity=".09"/><g transform="translate(2 2)" stroke="#145484" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M4 13L20 6 36 13 20 20Z M10 17V24Q20 31 30 24V17M35 14V25M6 32Q12 29 18 32T34 32"/></g></svg><aside><time>2021</time><b>中国海洋大学青年英才工程</b><span>OUC · 30 万元</span></aside></div><div><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#8e3342" opacity=".09"/><g transform="translate(2 2)" stroke="#8e3342" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M4 14L20 6 36 14 20 21Z M11 18V25Q20 31 29 25V18M20 22V35M14 29H26"/></g></svg><aside><time>2022</time><b>中国博士后科学基金第 71 批面上资助</b><span>CPSF · 8 万元</span></aside></div><div><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#193d87" opacity=".09"/><g transform="translate(2 2)" stroke="#193d87" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M4 30L15 14 22 24 27 16 36 30Z M12 30L25 8 30 8 M25 8V14"/></g></svg><aside><time>2022</time><b>国家自然科学基金青年科学基金项目（C 类）</b><span>NSFC · 30 万元</span></aside></div><div><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#a45021" opacity=".09"/><g transform="translate(2 2)" stroke="#a45021" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M5 10Q13 7 20 13Q27 7 35 10V29Q27 26 20 32Q13 26 5 29ZM20 13V32M10 15L15 16M25 16L30 15"/></g></svg><aside><time>2024</time><b>国家留学基金委访问学者项目</b><span>CSC</span></aside></div><div><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#147751" opacity=".09"/><g transform="translate(2 2)" stroke="#147751" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M20 5V35M5 20H35M20 5Q6 20 20 35Q34 20 20 5M7 13Q20 17 33 13M7 27Q20 23 33 27"/><circle cx="20" cy="20" r="15"/></g></svg><aside><time>2025</time><b>洪堡资深学者奖励项目</b><span>AvH</span></aside></div><div><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#193d87" opacity=".09"/><g transform="translate(2 2)" stroke="#193d87" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="M4 30L15 14 22 24 27 16 36 30Z M12 30L25 8 30 8 M25 8V14"/></g></svg><aside><time>2026</time><b>国家自然科学基金面上项目</b><span>NSFC · 51 万元</span></aside></div></div><details><summary>国家自然科学基金项目</summary>
 <p>主持 · 青年基金 42202001<br>华北寒武纪软体动物贝壳化石超微结构及其早期演化研究</p>
 <p>参与 · 重点项目 41930319<br>寒武纪清江生物群研究</p>
 <p>参与 · 面上项目 41772011<br>华南寒武纪布尔吉斯页岩型生物群中节肢动物的形态分异，发育模式及谱系演化关系</p>
