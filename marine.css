@@ -1,10 +1,10 @@
-html{--edge:max(5vw, (100vw - 1300px)/2);--ink:#123b39;--paper:#fbfcfa;background:#064c48;scroll-padding-top:96px}
+html{--edge:max(5vw, (100vw - 1300px)/2);--ink:#123b39;--paper:#fbfcfa;background:#064c48;scroll-padding-top:128px}
 body{margin-inline:var(--edge);background:var(--paper);box-shadow:0 0 42px #02262555;color:#283938}
 body::before,body::after{content:"";position:fixed;inset:0 auto 0 0;width:var(--edge);pointer-events:none;z-index:-1;opacity:1;filter:saturate(.77);background:linear-gradient(#07535218,#04363535),url(ocean.png) left 4% center/max(87vh,100%) 103% no-repeat}
 body::after{left:auto;right:0;background-position:right 4% center}
-header{height:88px;padding:0 5%;background:#fbfcfafc;border-bottom:1px solid #d5e4de}
+header{height:120px;padding:0 5%;background:#fbfcfafc;border-bottom:1px solid #d5e4de}
 .brand{color:var(--ink);font-size:18px;gap:12px}
-.brand img{width:98px}
+.brand img{width:168px;height:auto}
 nav{gap:clamp(15px,2.1vw,34px);font-size:16px}
 nav a.active,nav a:hover{color:#176757}
 main,body section,body footer{width:90%;max-width:1170px}
@@ -40,9 +40,9 @@ footer{font:14px/1.8 Arial,sans-serif;color:#526960}
 :focus-visible{outline:2px solid #2c6655;outline-offset:4px}
 @media(max-width:1060px){html{--edge:3vw}#research .plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:780px){
-html{--edge:9px;scroll-padding-top:78px}
-header{height:72px}
-.brand img{width:78px}
+html{--edge:9px;scroll-padding-top:108px}
+header{height:100px}
+.brand img{width:clamp(124px,36vw,140px)}
 .brand{font-size:16px}
 #about{display:block;padding:24px 0 32px}
 #about article{margin-top:24px;padding:24px 20px}
