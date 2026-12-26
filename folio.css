@@ -155,3 +155,15 @@ body #about article p:first-of-type{font-size:clamp(19px,1.58vw,23px)}
  #about{display:block}
  #about article{overflow-wrap:anywhere}
 }
+
+/* Published research figures */
+#research .plates{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.5vw,22px)}
+#research .plates figure{display:flex;flex-direction:column;padding:clamp(11px,1vw,15px);background:#fcfcfa;border:1px solid #aebfb7;border-radius:8px;box-shadow:0 3px 9px #18342b0c}
+#research .plates figure:is(:hover,:focus-within){border-color:#2c6655}
+#research .plates figure>a{display:block;flex:1}
+#research .plates img{width:100%;height:auto;max-height:none;aspect-ratio:1;object-fit:contain;background:white;border-radius:4px}
+#research .plates b{font:normal clamp(17px,1.45vw,20px)/1.38 Georgia,"Noto Serif CJK SC",serif;margin:14px 0 10px;text-wrap:balance}
+#research .plates figcaption{font:13px/1.6 Arial,sans-serif;color:#545e59;padding-bottom:4px}
+#research .plates figcaption a{white-space:nowrap;text-underline-offset:3px}
+@media(max-width:959px){#research .plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:559px){#research .plates{grid-template-columns:1fr}#research .plates b{font-size:20px}}
