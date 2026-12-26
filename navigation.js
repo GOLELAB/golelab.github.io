@@ -23,7 +23,7 @@ box.onkeydown=e=>{if(e.key==='ArrowRight')showPhoto(pos+1);if(e.key==='ArrowLeft
 const menu=document.querySelector('nav'),btn=document.querySelector('button'),links=[...menu.querySelectorAll('a[href^="#"]')];
 function toggle(v){menu.classList.toggle('open',v);btn.setAttribute('aria-expanded',v);btn.textContent=v?'×':'☰'}
 btn.onclick=()=>toggle(!menu.classList.contains('open'));document.querySelector('header').addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)});
-function update(){let current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<140).pop()||links[0];if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)current=links.at(-1);document.querySelector(".lang").hash=current.hash;links.forEach(a=>a.classList.toggle('active',a===current))}
+function update(){let current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<140).pop()||links[0];if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)current=links.at(-1);links.forEach(a=>a.classList.toggle('active',a===current))}
 if(document.querySelector('#home')){
  const redirect=()=>{if(location.hash==='#papers')location.replace(menu.querySelector('[data-papers]').href)}
  redirect()
