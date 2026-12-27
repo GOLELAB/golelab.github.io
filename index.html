@@ -100,7 +100,14 @@ html:lang(zh) body #about article p:first-of-type{line-height:1.85;font-size:cla
 #students li{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 14px;padding-top:16px;font:normal 19px/1.5 Georgia,serif;color:var(--ink)}
 #students li span{font:normal 15px/1.5 Arial,sans-serif;color:#526960}
 @media(max-width:800px){#students .roster{grid-template-columns:1fr}}
-</style><header><a class="brand" href="#home"><img src="lab-mark.svg" alt="DOLE"><span>DOLE LAB</span></a><button aria-label="Navigation" aria-expanded="false">☰</button><nav><a href="#home" class="active">Home</a><a href="#research">Research</a><a href="#gallery">Fieldwork</a><a href="#students">Students</a><a data-papers href="publications.html">Publications</a><a href="#contact">Contact</a></nav></header>
+</style><style>@media(min-width:1061px) and (max-width:1180px){header nav{gap:1.35vw}}
+#photos h2{margin-bottom:16px}
+#photos p{margin:0;color:#526960}
+#photos:has(figure) p{display:none}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px}
+.photo-grid figure{margin:0}
+.photo-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px}
+.photo-grid figcaption{margin-top:10px;color:var(--ink)}</style><header><a class="brand" href="#home"><img src="lab-mark.svg" alt="DOLE"><span>DOLE LAB</span></a><button aria-label="Navigation" aria-expanded="false">☰</button><nav><a href="#home" class="active">Home</a><a href="#research">Research</a><a href="#gallery">Fieldwork</a><a href="#photos">Photos</a><a href="#students">Students</a><a data-papers href="publications.html">Publications</a><a href="#contact">Contact</a></nav></header>
 
 <main id="home"><div id="about"><figure><img class="portrait" src="portrait.jpg" alt="Luoyang Li"><figcaption>
 <div class="post"><strong>Humboldtian Fellow</strong><strong>Dr. &amp; Assoc. Prof.</strong>
@@ -128,6 +135,11 @@ College of Marine Geosciences<br>Ocean University of China
 <p>Reference photographs from Wikimedia Commons. Select a photograph to enlarge it.</p>
 <h3>Field sites</h3><div class="grid"><div><button><img loading="lazy" src="photo5.jpg" alt="Maotianshan, Yunnan">Maotianshan, Yunnan</button><div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Maotianshan_shale_outcrop.JPG">Martin Smith</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div></div><div><button><img loading="lazy" src="photo3.jpg" alt="Walcott Quarry, Canada">Walcott Quarry, Canada</button><div class="credit"><a href="https://commons.wikimedia.org/wiki/File:WalcottQuarry080509.jpg">Mark A. Wilson</a> · Public domain</div></div><div><button><img loading="lazy" src="photo1.jpg" alt="Yoho National Park from space">Yoho National Park from space</button><div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Burgess_Shale,_Yoho_National_Park_of_Canada.jpg">Jesse Allen / NASA</a> · Public domain</div></div></div>
 <h3>Cambrian fossils</h3><div class="grid"><div><button><img loading="lazy" src="photo0.jpg" alt="Ottoia tricuspida">Ottoia tricuspida</button><div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Ottoia_tricuspida_ROM_63057.jpg">Martin R. Smith</a> · CC0</div></div><div><button><img loading="lazy" src="photo8.jpg" alt="Misszhouia longicaudata">Misszhouia longicaudata</button><div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Misszhouia_longicaudata_2.jpg">Dwergenpaartje</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div></div><div><button><img loading="lazy" src="photo9.jpg" alt="Heliomedusa orienta">Heliomedusa orienta</button><div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Heliomedusa_orienta.jpg">Dwergenpaartje</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div></div></div>
+</section>
+<section id="photos">
+<h2>Photos</h2>
+<p>Photos from conferences, lab meetings and daily research will appear here.</p>
+<div class="photo-grid"><!-- Add a figure with a linked image and figcaption for each photo. --></div>
 </section>
 <section id="students"><h2>Students</h2>
 <div class="roster">
