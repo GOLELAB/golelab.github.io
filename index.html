@@ -101,13 +101,17 @@ html:lang(zh) body #about article p:first-of-type{line-height:1.85;font-size:cla
 #students li span{font:normal 15px/1.5 Arial,sans-serif;color:#526960}
 @media(max-width:800px){#students .roster{grid-template-columns:1fr}}
 </style><style>@media(min-width:1061px) and (max-width:1180px){header nav{gap:1.35vw}}
-#photos h2{margin-bottom:16px}
-#photos p{margin:0;color:#526960}
-#photos:has(figure) p{display:none}
-.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px}
-.photo-grid figure{margin:0}
-.photo-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px}
-.photo-grid figcaption{margin-top:10px;color:var(--ink)}</style><header><a class="brand" href="#home"><img src="lab-mark.svg" alt="DOLE"><span>DOLE LAB</span></a><button aria-label="Navigation" aria-expanded="false">☰</button><nav><a href="#home" class="active">Home</a><a href="#research">Research</a><a href="#gallery">Fieldwork</a><a href="#photos">Photos</a><a href="#students">Students</a><a data-papers href="publications.html">Publications</a><a href="#contact">Contact</a></nav></header>
+#photos .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,1.6vw,22px)}
+.wall button{position:relative;display:block;cursor:pointer;background:#123b39;color:white;border:0;padding:0;border-radius:8px;overflow:hidden;aspect-ratio:1;box-shadow:0 3px 12px #203b3317}
+.wall img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .3s}
+.wall button:hover img{transform:scale(1.04)}
+.wall span{position:absolute;inset:auto 0 0;padding:24% 6% 6%;background:linear-gradient(transparent,#021d1de6);text-align:left;font:normal clamp(13px,1.8vw,25px)/1.18 Georgia,serif}
+.wall small{position:absolute;right:6%;top:6%;display:flex;align-items:center;gap:5px;background:#082a2abc;color:white;padding:4px 8px;border-radius:16px;font:13px Arial}
+#labview img{width:100%;height:62vh;object-fit:contain}
+#labview button{min-width:40px;text-align:center}
+#labview output{font:16px Arial;color:#214a41}
+@media(max-width:600px){.wall span{font-size:clamp(10px,2.7vw,15px);overflow-wrap:anywhere}.wall small{font-size:11px;padding:2px 6px}.wall button{border-radius:5px}}
+</style><header><a class="brand" href="#home"><img src="lab-mark.svg" alt="DOLE"><span>DOLE LAB</span></a><button aria-label="Navigation" aria-expanded="false">☰</button><nav><a href="#home" class="active">Home</a><a href="#research">Research</a><a href="#gallery">Fieldwork</a><a href="#photos">Photos</a><a href="#students">Students</a><a data-papers href="publications.html">Publications</a><a href="#contact">Contact</a></nav></header>
 
 <main id="home"><div id="about"><figure><img class="portrait" src="portrait.jpg" alt="Luoyang Li"><figcaption>
 <div class="post"><strong>Humboldtian Fellow</strong><strong>Dr. &amp; Assoc. Prof.</strong>
@@ -138,8 +142,7 @@ College of Marine Geosciences<br>Ocean University of China
 </section>
 <section id="photos">
 <h2>Photos</h2>
-<p>Photos from conferences, lab meetings and daily research will appear here.</p>
-<div class="photo-grid"><!-- Add a figure with a linked image and figcaption for each photo. --></div>
+<div class="wall"></div>
 </section>
 <section id="students"><h2>Students</h2>
 <div class="roster">
@@ -179,4 +182,50 @@ College of Marine Geosciences<br>Ocean University of China
 
 <dialog aria-label="Fieldwork"><div><span></span><button aria-label="Close">×</button></div><img alt=""><div><button aria-label="Previous">←</button>
 <p></p><button aria-label="Next">→</button></div></dialog>
+<dialog id="labview" aria-labelledby="labtitle">
+<div><span id="labtitle"></span><button aria-label="Close">×</button></div>
+<img alt="">
+<div><button aria-label="Previous photo">←</button><output aria-live="polite"></output><button aria-label="Next photo">→</button></div>
+</dialog>
+<script>
+(()=>{
+// Append uploaded filenames to each album. The first photo is the cover.
+const sets=[
+['Conferences',['labphoto-03.jpg','labphoto-02.jpg']],
+['Poster Sessions',['labphoto-21.jpg','labphoto-01.jpg']],
+['Academic Events',['labphoto-06.jpg','labphoto-14.jpg']],
+['Museum Visits',['labphoto-04.jpg','labphoto-19.jpg']],
+['Fossil Exhibits',['labphoto-15.jpg','labphoto-20.jpg','labphoto-10.jpg']],
+['Sculptures',['labphoto-18.jpg','labphoto-07.jpg','labphoto-17.jpg']],
+['Research Travel',['labphoto-13.jpg','labphoto-12.jpg']],
+['Field Trips',['labphoto-09.png','labphoto-05.jpg']],
+['Specimens',['labphoto-08.jpg','labphoto-11.png']]
+]
+const modal=document.querySelector('#labview'), photo=modal.querySelector('img')
+const [close,prev,next]=modal.querySelectorAll('button')
+let files,title,n,start
+function show(i){
+ n=(i+files.length)%files.length
+ photo.src=files[n]
+ photo.alt=title+' — photo '+(n+1)
+ modal.querySelector('output').textContent=(n+1)+' / '+files.length
+}
+for(const [name,items] of sets){
+ const b=document.createElement('button')
+ b.setAttribute('aria-label',name+', '+items.length+' photos')
+ b.innerHTML='<img loading="lazy" alt=""><span></span><small><svg width="16" height="14" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5H7L9 2H15L17 5H22V18H2Z"/><circle cx="12" cy="11" r="4"/></svg>'+items.length+'</small>'
+ b.querySelector('img').src=items[0]
+ b.querySelector('span').textContent=name
+ b.onclick=()=>{files=items;title=name;modal.querySelector('span').textContent=name;show(0);modal.showModal()}
+ document.querySelector('#photos .wall').append(b)
+}
+close.onclick=()=>modal.close()
+prev.onclick=()=>show(n-1)
+next.onclick=()=>show(n+1)
+modal.onkeydown=e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()}
+photo.ontouchstart=e=>start=e.touches[0].clientX
+photo.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>50)show(n-Math.sign(dx))}
+})()
+</script>
+
 <script defer src="navigation.js?v=en1"></script><script defer src="albums.js"></script></html>
