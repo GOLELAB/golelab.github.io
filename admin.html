@@ -1,0 +1,246 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'">
+<title>DOLE LAB · 内容管理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#183d39;font:15px/1.6 system-ui,sans-serif}
+header,nav,main{max-width:1080px;margin:auto;padding:16px 4%}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding-block:24px}header b{font: bold 23px Georgia}a{color:#176655}header span,.push{margin-right:auto}button,input,textarea{font:inherit;color:inherit}button{background:white;border:1px solid #c9dad6;border-radius:7px;padding:8px 14px;cursor:pointer}button:hover{border-color:#177865;background:#e6f4f0}button:disabled{opacity:.55;cursor:default}
+.primary,nav .on{background:#12594f;color:white}.primary:hover{background:#093e38}
+nav{display:flex;overflow:auto;gap:5px;padding-block:10px;background:#f3f6f5;position:sticky;top:0;z-index:2;border-bottom:1px solid #d5e1de}nav button{white-space:nowrap;background:none;border-color:transparent}
+h1{font-size:26px;margin:12px 0}h2{font-size:18px;margin:0 0 10px}
+article,details,dialog{background:white;border:1px solid #dde7e3;border-radius:13px;padding:clamp(14px,3vw,26px);margin-bottom:14px}details{padding:16px}
+summary{cursor:pointer}label{display:block;color:#41635d;font-size:14px;flex:1;min-width:145px;margin:10px 0}
+input,textarea{font-size:16px;width:100%;margin-top:5px;border:1px solid #c9dad6;border-radius:6px;padding:10px;background:#fcfdfc;color:#153631}textarea{resize:vertical;display:block}
+img{width:120px;height:95px;object-fit:contain;background:#f0f4f3;border-radius:7px}small,p,#status{color:#53716c}#status{font-size:14px}main{padding-bottom:100px}.danger{color:#963f32}dialog{width:min(94vw,560px);margin:auto;color:inherit}dialog::backdrop{background:#0528259e}#preview{width:96vw;height:94vh;max-width:none;padding:10px}iframe{width:100%;height:calc(100% - 55px);border:0}#msg{white-space:pre-line;overflow-wrap:anywhere;color:#924832}
+@media(max-width:650px){header{padding-block:14px}header b{font-size:18px}button{padding:7px 10px}#status{width:100%}}
+</style>
+<header><b>DOLE LAB</b><span>内容管理</span><a href="./" target="_blank" rel="noopener">访问网站 ↗</a>
+<div id="status" role="status">正在加载…</div><button id="show" disabled>预览</button><button class="primary" id="publish" disabled>发布更新</button></header>
+<nav></nav><main></main>
+<dialog id="preview"><div class="row"><b class="push">发布前预览</b><button>关闭预览</button></div><iframe sandbox="allow-scripts" title="预览"></iframe></dialog>
+<dialog id="auth"><h2>发布到公开网站</h2><p id="changes"></p>
+<p>仅仓库写入者可发布。请在自己的设备上使用 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub 细粒度令牌 ↗</a>。选择 Only select repositories → dolelab.github.io，设置 Contents 为 Read and write，建议短期有效。</p>
+<p>令牌仅用于本次 GitHub API 请求，不保存。请勿在聊天中发送令牌。照片会以原文件公开，请先检查定位等信息。移除照片只取消展示，历史文件仍在仓库中。</p>
+<label>GitHub 令牌<input type="password" id="key" autocomplete="off" spellcheck="false"></label>
+<div id="msg" role="status"></div><div class="row"><button id="cancel">取消</button><button id="send" class="primary">确认发布到 main</button></div></dialog>
+<script type="module">
+if(window.top!==window.self){document.body.replaceChildren();throw Error('Frame blocked')}
+const q=(s,r=document)=>r.querySelector(s),all=(s,r=document)=>[...r.querySelectorAll(s)]
+const main=q('main'),status=q('#status'),auth=q('#auth'),preview=q('#preview')
+const names=['个人简介','研究方向','野外相册','科研照片','学生','论文','教材','联系方式','资助机构']
+const anchors=['home','research','gallery','photos','students','papers','book','contact','sponsors']
+const paths=['index.html','publications.html'],base=[],docs=[],dirty=new Set(),pending=new Map()
+let tab=0,home,papers,collections,busy=false
+function el(parent,tag,text='',cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e
+}
+function button(parent,text,fn,cls=''){
+ const b=el(parent,'button',text,cls);b.onclick=fn;return b
+}
+function mark(){
+ dirty.add(tab);status.textContent='未发布 · '+dirty.size+' 个栏目';q('#publish').disabled=false
+}
+function field(parent,name,value,save,rows=0){
+ const l=el(parent,'label',name),i=el(l,rows?'textarea':'input')
+ if(rows)i.rows=rows
+ i.value=value;i.oninput=()=>{save(i.value);mark()};return i
+}
+function edit(parent,label,node,rows){return field(parent,label,node.textContent,x=>node.textContent=x,rows)}
+function card(name){const c=el(main,'article');el(c,'h2',name);return c}
+function row(c){return el(c,'div','','row')}
+function picker(c,multi,done){
+ const i=el(el(c,'label',multi?'添加照片（可多选）':'替换图片'),'input')
+ i.type='file';i.multiple=multi;i.accept='image/jpeg,image/png,image/webp'
+ i.onchange=async()=>{
+ const originTab=tab,entries=[]
+ for(const file of i.files){
+ const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type]
+ if(!ext||file.size>10*1024*1024)return alert('请选择 10 MB 以内的 JPG、PNG 或 WebP 图片')
+ const url=URL.createObjectURL(file),img=new Image();img.src=url
+ try{await img.decode()}catch{return alert('图片无法读取')}
+ entries.push(['media-'+crypto.randomUUID()+'.'+ext,{url,file}])
+ }
+ if(entries.length&&originTab===tab){entries.forEach(([key,v])=>pending.set(key,v));done(entries.map(x=>x[0]));mark();render()}
+ }
+}
+const src=f=>pending.get(f)?.url||f
+function picture(c,img){
+ const r=row(c);el(r,'img').src=src(img.getAttribute('src'));picker(r,false,([f])=>img.setAttribute('src',f))
+ editAlt(c,img)
+}
+function editAlt(c,img){field(c,'图片说明',img.alt,x=>img.alt=x)}
+function remove(parent,fn){
+ button(parent,'移除',()=>{if(confirm('从页面移除这条内容？发布后才会生效。')){fn();mark();render()}},'danger')
+}
+function render(){
+ main.replaceChildren();all('nav button').forEach((b,i)=>b.className=i===tab?'on':'')
+ el(main,'h1',names[tab])
+ el(main,'p','修改只保留在当前页面，刷新会丢失。预览确认后再发布。')
+ if(tab===0){
+ const c=card('首页');edit(c,'姓名',q('#about h1',home));edit(c,'学科方向',q('#about small',home))
+ edit(c,'个人介绍',q('#about article p',home),9)
+ all('.post strong',home).forEach(n=>edit(c,'职称 / 身份',n))
+ const lines=[...q('.post',home).childNodes].filter(n=>n.nodeType===3&&n.textContent.trim())
+ lines.forEach((n,i)=>edit(c,i?'学校':'学院',n))
+ edit(c,'地址',q('.post address',home));picture(c,q('.portrait',home))
+ }else if(tab===1){
+ all('.plates figure',home).forEach((fig,i)=>{
+ const c=card('研究方向 '+(i+1)),b=q('b',fig)
+ edit(c,'主题',b);edit(c,'简介',b.nextSibling,5);picture(c,q('img',fig))
+ })
+ }else if(tab===2||tab===3){
+ const fieldwork=tab===2
+ const list=fieldwork?collections.field:collections.photos
+ list.forEach((entry,k)=>{
+ const c=card('相册 '+(k+1)),items=entry[1]
+ field(c,'相册名称',entry[0],x=>entry[0]=x)
+ items.forEach((item,i)=>{
+ const r=row(c),f=fieldwork?item[0]:item
+ el(r,'img').src=src(f)
+ if(fieldwork)field(r,'图片说明',item[1],x=>item[1]=x)
+ if(i)button(r,'设为封面',()=>{items.unshift(items.splice(i,1)[0]);if(fieldwork)entry[2]='center';mark();render()})
+ else el(r,'small','当前封面')
+ if(items.length>1)remove(r,()=>items.splice(i,1))
+ })
+ picker(c,true,files=>files.forEach(f=>items.push(fieldwork?[f,entry[0]]:f)))
+ })
+ }else if(tab===4){
+ all('.roster>div',home).forEach((group,k)=>{
+ const c=card(k?'在读学生 · Current Students':'毕业生 · Alumni')
+ all('li',group).forEach(li=>{
+ const r=row(c);field(r,'姓名',li.firstChild.textContent.trim(),x=>li.firstChild.textContent=x+' ')
+ edit(r,'学位与年份',q('span',li));remove(r,()=>li.remove())
+ })
+ button(c,'＋ 添加学生',()=>{const ul=q('ul',group)||el(group,'ul'),li=el(ul,'li',' ');el(li,'span');mark();render();cFocus(k)})
+ })
+ }else if(tab===5){
+ button(main,'＋ 新增论文',()=>{
+ const d=papers.createElement('details');d.innerHTML='<summary>　 </summary><p> <br><a>DOI ↗</a></p>'
+ q('#papers .search',papers).after(d);mark();render();q('details',main).open=true;q('details input',main).focus()
+ },'primary')
+ const search=el(main,'input');search.placeholder='按题名、作者或年份筛选'
+ search.oninput=()=>all('details',main).forEach(d=>d.hidden=!d.textContent.toLowerCase().includes(search.value.toLowerCase()))
+ all('#papers details',papers).forEach(d=>{
+ const c=el(main,'details'),s=q('summary',d),p=q('p',d),a=q('a',d),heading=el(c,'summary',s.textContent)
+ let [year,title]=s.textContent.split('　');title=(title||'').trim()
+ const sync=()=>heading.textContent=s.textContent=year+'　 '+title
+ field(c,'年份',year,x=>{year=x;sync()});field(c,'论文标题',title,x=>{title=x;sync()},2)
+ edit(c,'完整引文（含作者和期刊）',p.firstChild,4)
+ field(c,'DOI 或 https 链接',a.getAttribute('href')||'',x=>{
+ let u=x.trim();if(/^10\./.test(u))u='https://doi.org/'+u
+ a.setAttribute('href',u);a.textContent=u.startsWith('https://doi.org/')?'DOI ↗':'View publication ↗'
+ })
+ remove(c,()=>d.remove())
+ })
+ }else if(tab===6){
+ const c=card('教材与章节')
+ for(const [sel,label] of [['small','出版信息'],['h3','书名'],['.authors','作者'],['h4','章节'],['div > strong','章节作者'],['p:not(.authors)','章节简介']])edit(c,label,q('#book '+sel,home),sel.startsWith('p')?5:1)
+ field(c,'图书链接',q('#book a',home).getAttribute('href'),x=>all('#book a',home).forEach(a=>a.setAttribute('href',x)))
+ picture(c,q('#book img',home))
+ }else if(tab===7){
+ const c=card('联系信息')
+ field(c,'邮箱（同步首页）',q('.contact-email',home).getAttribute('href').slice(7),x=>all('a[href^="mailto:"]',home).forEach(a=>{a.href='mailto:'+x;a.textContent=x+' ↗'}))
+ all('.addresses h3',home).forEach(h=>{
+ edit(c,'机构',h);const a=h.nextElementSibling
+ field(c,'地址',[...a.childNodes].map(n=>n.nodeName==='BR'?'\n':n.textContent).join(''),x=>{a.replaceChildren();x.split('\n').forEach((line,i)=>{if(i)el(a,'br');a.append(line)})},3)
+ })
+ }else all('.marks img',home).forEach(img=>picture(card(img.alt),img))
+}
+function cFocus(k){all('article',main)[k].querySelector('div:last-of-type input')?.focus()}
+function html(i){
+ if(!i)q('#collections',home).textContent=JSON.stringify(collections).replaceAll('<','\\u003c')
+ else q('#papers h1 + p',papers).textContent=all('#papers details',papers).length+' papers and field guides'
+ return '<!doctype html>'+docs[i].documentElement.outerHTML
+}
+function validate(){
+ if(!q('#about h1',home).textContent.trim())throw Error('请填写姓名')
+ for(const li of all('.roster li',home))if(!li.firstChild.textContent.trim())throw Error('请填写学生姓名')
+ for(const [name] of [...collections.field,...collections.photos])if(!name.trim())throw Error('请填写相册名称')
+ for(const d of all('#papers details',papers)){
+ const [yr,title]=q('summary',d).textContent.split('　')
+ if(!title?.trim()||yr&&!/^\d{4}$/.test(yr)||!q('p',d).firstChild.textContent.trim())throw Error('请检查论文标题、年份与引文')
+ const a=q('a',d)
+ if(!a.getAttribute('href')){a.href='https://scholar.google.com/scholar?q='+encodeURIComponent(title.trim());a.textContent='Find on Google Scholar ↗'}
+ }
+ for(const a of [...all('#book a',home),...all('#papers details a',papers)])if(!/^https?:\/\/[^\s]+$/i.test(a.getAttribute('href')))throw Error('请检查图书或论文链接，使用完整网址或 10. 开头的 DOI')
+}
+q('#show').onclick=async()=>{
+ let text=html(tab===5?1:0)
+ for(const [f,v] of pending)if(text.includes(f))text=text.replaceAll(f,'data:'+v.file.type+';base64,'+await encode(v.file))
+ const frame=q('iframe')
+ frame.srcdoc=text+'<script>window.addEventListener("load",()=>document.getElementById("'+anchors[tab]+'")?.scrollIntoView({behavior:"instant"}))<\/script>'
+ preview.showModal()
+}
+q('#preview button').onclick=()=>preview.close()
+preview.onclose=()=>q('iframe').removeAttribute('srcdoc')
+function edits(){
+ const result=[]
+ for(const i of new Set([...dirty].map(t=>t===5?1:0)))result.push({path:paths[i],content:html(i)})
+ return result
+}
+function uploads(changes){return [...pending].filter(([path])=>changes.some(c=>c.content.includes(path)))}
+q('#publish').onclick=()=>{
+ try{validate()}catch(e){alert(e.message);return}
+ q('#changes').textContent=[...dirty].map(i=>names[i]).join('、')+' · '+uploads(edits()).length+' 张新图片'
+ q('#msg').textContent='';auth.showModal()
+}
+q('#cancel').onclick=()=>auth.close()
+auth.oncancel=e=>{if(busy)e.preventDefault()}
+auth.onclose=()=>q('#key').value=''
+window.onbeforeunload=e=>{if(dirty.size){e.preventDefault();e.returnValue=''}}
+async function hash(text){
+ const bytes=new TextEncoder().encode(text)
+ const data=await new Blob(['blob '+bytes.length+'\0',bytes]).arrayBuffer()
+ return [...new Uint8Array(await crypto.subtle.digest('SHA-1',data))].map(x=>x.toString(16).padStart(2,'0')).join('')
+}
+function encode(file){return new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result.split(',')[1]);reader.onerror=no;reader.readAsDataURL(file)})}
+q('#send').onclick=async()=>{
+ if(busy)return
+ const token=q('#key').value.trim(),msg=q('#msg')
+ if(!token.startsWith('github_pat_')){msg.textContent='请输入 GitHub 细粒度令牌。';return}
+ q('#key').value=''
+ busy=true;q('#send').disabled=q('#cancel').disabled=true
+ async function api(path,body,method=body?'POST':'GET'){
+ const r=await fetch('https://api.github.com/repos/dolelab/dolelab.github.io/git/'+path,{method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},cache:'no-store',redirect:'error',credentials:'omit',body:body?JSON.stringify(body):undefined})
+ if(!r.ok)throw Error('GitHub '+r.status+' · '+([401,403,404].includes(r.status)?'请检查令牌有效期、仓库选择和 Contents 写入权限。':'请核对仓库最新版本和分支保护设置，确认发布状态。'))
+ return r.json()
+ }
+ try{
+ msg.textContent='正在核对仓库版本…'
+ const changes=edits(),files=uploads(changes)
+ const head=(await api('ref/heads/main')).object.sha
+ const root=(await api('commits/'+head)).tree.sha
+ const tree=(await api('trees/'+root)).tree
+ for(const {path} of changes){
+ if(tree.find(f=>f.path===path)?.sha!==await hash(base[paths.indexOf(path)]))throw Error('仓库内容已更新或网站尚未同步。为避免覆盖，已停止发布。请复制修改内容，待网站更新后刷新并重新编辑。')
+ }
+ const entries=changes.map(c=>({...c,mode:'100644',type:'blob'}))
+ for(const [path,{file}] of files){
+ msg.textContent='正在上传 '+file.name
+ const blob=await api('blobs',{content:await encode(file),encoding:'base64'})
+ entries.push({path,mode:'100644',type:'blob',sha:blob.sha})
+ }
+ msg.textContent='正在提交…'
+ const next=await api('trees',{base_tree:root,tree:entries})
+ const commit=await api('commits',{message:'Update '+[...dirty].map(t=>anchors[t]).join(', ')+' via DOLE LAB CMS',parents:[head],tree:next.sha})
+ await api('refs/heads/main',{sha:commit.sha,force:false},'PATCH')
+ for(const c of changes)base[paths.indexOf(c.path)]=c.content
+ dirty.clear();q('#publish').disabled=true;auth.close()
+ status.textContent='已提交 '+commit.sha.slice(0,7)+' · 等待网站部署'
+ for(const [f] of files)pending.delete(f)
+ }catch(e){msg.textContent=e.message+' 草稿仍在当前页面。'}
+ finally{busy=false;q('#send').disabled=q('#cancel').disabled=false}
+}
+try{
+ for(const path of paths){
+ const r=await fetch(path+'?cms='+Date.now(),{cache:'no-store'})
+ if(!r.ok)throw Error(path)
+ const text=await r.text();base.push(text);docs.push(new DOMParser().parseFromString(text,'text/html'))
+ }
+ ;[home,papers]=docs
+ collections=JSON.parse(q('#collections',home).textContent)
+ names.forEach((name,i)=>button(q('nav'),name,()=>{tab=i;render();window.scrollTo(0,0)}))
+ render();status.textContent='本地编辑 · 未发布前仅自己可见';q('#show').disabled=false
+}catch(e){status.textContent='加载失败，请稍后刷新';main.textContent=e.message}
+</script></html>

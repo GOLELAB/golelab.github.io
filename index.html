@@ -187,20 +187,11 @@ College of Marine Geosciences<br>Ocean University of China
 <img alt="">
 <div><button aria-label="Previous photo">←</button><output aria-live="polite"></output><button aria-label="Next photo">→</button></div>
 </dialog>
+<script type="application/json" id="collections">{"photos": [["Conferences", ["labphoto-03.jpg", "labphoto-02.jpg"]], ["Poster Sessions", ["labphoto-21.jpg", "labphoto-01.jpg"]], ["Academic Events", ["labphoto-06.jpg", "labphoto-14.jpg"]], ["Museum Visits", ["labphoto-04.jpg", "labphoto-19.jpg"]], ["Fossil Exhibits", ["labphoto-15.jpg", "labphoto-20.jpg", "labphoto-10.jpg"]], ["Sculptures", ["labphoto-18.jpg", "labphoto-07.jpg", "labphoto-17.jpg"]], ["Research Travel", ["labphoto-13.jpg", "labphoto-12.jpg"]], ["Field Trips", ["labphoto-09.png", "labphoto-05.jpg"]], ["Specimens", ["labphoto-08.jpg", "labphoto-11.png"]]], "field": [["Mountain Landscapes", [["Cover1.png", "Forested slopes and grasslands beneath a mountain ridge"]], "50% 50%"], ["Microfossils", [["Cover2.png", "A collection of microscopic fossil specimens"]], "50% 50%"], ["Rock Outcrops", [["Cover3.jpg", "A researcher examining a weathered outcrop"]], "left center"], ["Field Surveys", [["Cover4.jpg", "A field team studying rocks on a steep slope"]], "50% 70%"], ["Fossil Specimens", [["Cover5.jpg", "An articulated fossil skeleton in golden rock"]], "50% 50%"], ["Life at Camp", [["Cover6.png", "A researcher resting among sample bags at camp"]], "50% 50%"]]}</script>
 <script>
 (()=>{
 // Append uploaded filenames to each album. The first photo is the cover.
-const sets=[
-['Conferences',['labphoto-03.jpg','labphoto-02.jpg']],
-['Poster Sessions',['labphoto-21.jpg','labphoto-01.jpg']],
-['Academic Events',['labphoto-06.jpg','labphoto-14.jpg']],
-['Museum Visits',['labphoto-04.jpg','labphoto-19.jpg']],
-['Fossil Exhibits',['labphoto-15.jpg','labphoto-20.jpg','labphoto-10.jpg']],
-['Sculptures',['labphoto-18.jpg','labphoto-07.jpg','labphoto-17.jpg']],
-['Research Travel',['labphoto-13.jpg','labphoto-12.jpg']],
-['Field Trips',['labphoto-09.png','labphoto-05.jpg']],
-['Specimens',['labphoto-08.jpg','labphoto-11.png']]
-]
+const sets=JSON.parse(document.getElementById('collections').textContent).photos
 const modal=document.querySelector('#labview'), photo=modal.querySelector('img')
 const [close,prev,next]=modal.querySelectorAll('button')
 let files,title,n,start
@@ -228,4 +219,4 @@ photo.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>
 })()
 </script>
 
-<script defer src="navigation.js?v=en1"></script><script defer src="albums.js"></script></html>
+<script defer src="navigation.js?v=en1"></script><script defer src="field-cms.js"></script></html>
