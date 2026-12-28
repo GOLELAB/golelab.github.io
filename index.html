@@ -111,7 +111,7 @@ html:lang(zh) body #about article p:first-of-type{line-height:1.85;font-size:cla
 #labview button{min-width:40px;text-align:center}
 #labview output{font:16px Arial;color:#214a41}
 @media(max-width:600px){.wall span{font-size:clamp(10px,2.7vw,15px);overflow-wrap:anywhere}.wall small{font-size:11px;padding:2px 6px}.wall button{border-radius:5px}}
-</style></head><body><header><a class="brand" href="#home"><img src="lab-mark.svg" alt="DOLE"><span>DOLE LAB</span></a><button aria-label="Navigation" aria-expanded="false">☰</button><nav><a href="#home" class="active">Home</a><a href="#research">Research</a><a href="#gallery">Fieldwork</a><a href="#photos">Photos</a><a href="#students">Students</a><a data-papers="" href="publications.html">Publications</a><a href="#contact">Contact</a></nav></header>
+</style><style>#gallery .albums img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#edf3f0}#gallery .albums button{min-width:0}</style></head><body><header><a class="brand" href="#home"><img src="lab-mark.svg" alt="DOLE"><span>DOLE LAB</span></a><button aria-label="Navigation" aria-expanded="false">☰</button><nav><a href="#home" class="active">Home</a><a href="#research">Research</a><a href="#gallery">Fieldwork</a><a href="#photos">Photos</a><a href="#students">Students</a><a data-papers="" href="publications.html">Publications</a><a href="#contact">Contact</a></nav></header>
 
 <main id="home"><div id="about"><figure><img class="portrait" src="portrait.jpg" alt="Luoyang Li"><figcaption>
 <div class="post"><strong>Humboldtian Fellow</strong><strong>Dr. &amp; Assoc. Prof.</strong>
@@ -134,11 +134,56 @@ College of Marine Geosciences<br>Ocean University of China
 <a class="booklink" href="https://www.wiley.com/en-us/shop/general-introductory-earth-sciences/introduction-to-geobiology-p-9781394346202" target="_blank" rel="noopener">View on Google Books ↗</a></div></aside></article>
 </section>
 
+<script type="application/json" id="collections">{"photos":[["Conferences",["labphoto-03.jpg","labphoto-02.jpg"]],["Poster Sessions",["labphoto-01.jpg","labphoto-21.jpg"]],["Academic Events",["labphoto-06.jpg","labphoto-14.jpg"]],["Museum Visits",["labphoto-19.jpg","labphoto-04.jpg"]],["Fossil Exhibits",["labphoto-15.jpg","labphoto-20.jpg","labphoto-10.jpg"]],["Sculptures",["labphoto-18.jpg","labphoto-07.jpg","labphoto-17.jpg"]],["Research Travel",["labphoto-13.jpg","labphoto-12.jpg"]],["Field Trips",["labphoto-05.jpg","labphoto-09.png"]],["Specimens",["labphoto-11.png","labphoto-08.jpg"]]],"field":[["Mountain Landscapes",[["Cover1.png","Forested slopes and grasslands beneath a mountain ridge"]],"50% 50%"],["Microfossils",[["Cover2.png","A collection of microscopic fossil specimens"]],"50% 50%"],["Rock Outcrops",[["Cover3.jpg","A researcher examining a weathered outcrop"]],"left center"],["Field Surveys",[["Cover4.jpg","A field team studying rocks on a steep slope"]],"50% 70%"],["Fossil Specimens",[["Cover5.jpg","An articulated fossil skeleton in golden rock"]],"50% 50%"],["Life at Camp",[["Cover6.png","A researcher resting among sample bags at camp"]],"50% 50%"]]}</script>
 <section id="gallery">
 <h2>Fieldwork</h2>
-<p>Reference photographs from Wikimedia Commons. Select a photograph to enlarge it.</p>
-<h3>Field sites</h3><div class="grid"><div><button><img loading="lazy" src="photo5.jpg" alt="Maotianshan, Yunnan">Maotianshan, Yunnan</button><div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Maotianshan_shale_outcrop.JPG">Martin Smith</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div></div><div><button><img loading="lazy" src="photo3.jpg" alt="Walcott Quarry, Canada">Walcott Quarry, Canada</button><div class="credit"><a href="https://commons.wikimedia.org/wiki/File:WalcottQuarry080509.jpg">Mark A. Wilson</a> · Public domain</div></div><div><button><img loading="lazy" src="photo1.jpg" alt="Yoho National Park from space">Yoho National Park from space</button><div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Burgess_Shale,_Yoho_National_Park_of_Canada.jpg">Jesse Allen / NASA</a> · Public domain</div></div></div>
-<h3>Cambrian fossils</h3><div class="grid"><div><button><img loading="lazy" src="photo0.jpg" alt="Ottoia tricuspida">Ottoia tricuspida</button><div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Ottoia_tricuspida_ROM_63057.jpg">Martin R. Smith</a> · CC0</div></div><div><button><img loading="lazy" src="photo8.jpg" alt="Misszhouia longicaudata">Misszhouia longicaudata</button><div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Misszhouia_longicaudata_2.jpg">Dwergenpaartje</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div></div><div><button><img loading="lazy" src="photo9.jpg" alt="Heliomedusa orienta">Heliomedusa orienta</button><div class="credit"><a href="https://commons.wikimedia.org/wiki/File:Heliomedusa_orienta.jpg">Dwergenpaartje</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div></div></div>
+<div class="albums"></div>
+<script>
+(()=>{
+ const albums=JSON.parse(document.getElementById('collections').textContent).field
+ const grid=document.querySelector('#gallery .albums')
+ function openAlbum(title,items){
+  const viewer=document.querySelector('dialog')
+  const [close,prev,next]=viewer.querySelectorAll('button')
+  const picture=viewer.querySelector('img')
+  let position=0
+  function view(n){
+   position=(n+items.length)%items.length
+   const [src,alt]=items[position]
+   picture.src=src
+   picture.alt=alt
+   viewer.querySelector('p').textContent=items.length>1?(position+1)+' / '+items.length:''
+  }
+  viewer.querySelector('span').textContent=title
+  viewer.setAttribute('aria-label',title)
+  prev.hidden=next.hidden=items.length===1
+  close.onclick=()=>viewer.close()
+  prev.onclick=()=>view(position-1)
+  next.onclick=()=>view(position+1)
+  viewer.onkeydown=e=>{
+   if(e.key==='ArrowRight')next.click()
+   if(e.key==='ArrowLeft')prev.click()
+  }
+  view(0)
+  viewer.showModal()
+ }
+ albums.forEach(([title,items,focus],i)=>{
+  const button=document.createElement('button')
+  button.type='button'
+  button.setAttribute('aria-haspopup','dialog')
+  const cover=new Image()
+  cover.decoding='async'
+  cover.alt=items[0][1]
+  cover.style.objectPosition=focus
+  cover.src=items[0][0]
+  const label=document.createElement('span')
+  label.textContent='Album '+String(i+1).padStart(2,'0')
+  button.append(cover,label,title)
+  button.onclick=()=>openAlbum(title,items)
+  grid.append(button)
+ })
+})()
+</script>
 </section>
 <section id="photos">
 <h2>Photos</h2>
@@ -187,7 +232,7 @@ College of Marine Geosciences<br>Ocean University of China
 <img alt="">
 <div><button aria-label="Previous photo">←</button><output aria-live="polite"></output><button aria-label="Next photo">→</button></div>
 </dialog>
-<script type="application/json" id="collections">{"photos":[["Conferences",["labphoto-03.jpg","labphoto-02.jpg"]],["Poster Sessions",["labphoto-01.jpg","labphoto-21.jpg"]],["Academic Events",["labphoto-06.jpg","labphoto-14.jpg"]],["Museum Visits",["labphoto-19.jpg","labphoto-04.jpg"]],["Fossil Exhibits",["labphoto-15.jpg","labphoto-20.jpg","labphoto-10.jpg"]],["Sculptures",["labphoto-18.jpg","labphoto-07.jpg","labphoto-17.jpg"]],["Research Travel",["labphoto-13.jpg","labphoto-12.jpg"]],["Field Trips",["labphoto-05.jpg","labphoto-09.png"]],["Specimens",["labphoto-11.png","labphoto-08.jpg"]]],"field":[["Mountain Landscapes",[["Cover1.png","Forested slopes and grasslands beneath a mountain ridge"]],"50% 50%"],["Microfossils",[["Cover2.png","A collection of microscopic fossil specimens"]],"50% 50%"],["Rock Outcrops",[["Cover3.jpg","A researcher examining a weathered outcrop"]],"left center"],["Field Surveys",[["Cover4.jpg","A field team studying rocks on a steep slope"]],"50% 70%"],["Fossil Specimens",[["Cover5.jpg","An articulated fossil skeleton in golden rock"]],"50% 50%"],["Life at Camp",[["Cover6.png","A researcher resting among sample bags at camp"]],"50% 50%"]]}</script>
+
 <script>
 (()=>{
 // Append uploaded filenames to each album. The first photo is the cover.
@@ -219,6 +264,6 @@ photo.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>
 })()
 </script>
 
-<script defer="" src="navigation.js?v=en1"></script><script defer="" src="field-cms.js"></script>
+<script defer="" src="navigation.js?v=en1"></script>
 
 </body></html>
